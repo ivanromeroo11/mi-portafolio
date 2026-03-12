@@ -1,0 +1,474 @@
+/* ===== CORRECCIÓN DEFINITIVA NAVBAR Y TÍTULO MÓVIL ===== */
+
+/* Sistema tipográfico mejorado para móviles */
+@media (max-width: 768px) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* HEADER MÓVIL CORREGIDO */
+  .header {
+    position: fixed !important;
+    top: 0 !important;
+    width: 100% !important;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    z-index: 9999 !important;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .header .container {
+    padding: 0.8rem 1rem !important;
+    min-height: 65px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  
+  .logo h2 {
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    color: var(--primary-color) !important;
+    letter-spacing: -0.5px !important;
+    margin: 0 !important;
+  }
+  
+  /* MENÚ HAMBURGER MEJORADO */
+  .mobile-menu-toggle {
+    display: block !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 8px !important;
+    z-index: 10001 !important;
+    position: relative !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .mobile-menu-toggle:hover {
+    background-color: rgba(0, 216, 255, 0.1) !important;
+  }
+  
+  .hamburger {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 28px !important;
+    height: 22px !important;
+    position: relative !important;
+  }
+  
+  .hamburger span {
+    display: block !important;
+    height: 3px !important;
+    width: 100% !important;
+    background: var(--text-primary) !important;
+    border-radius: 2px !important;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+    position: absolute !important;
+  }
+  
+  .hamburger span:nth-child(1) {
+    top: 0 !important;
+  }
+  
+  .hamburger span:nth-child(2) {
+    top: 9.5px !important;
+  }
+  
+  .hamburger span:nth-child(3) {
+    bottom: 0 !important;
+  }
+  
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) !important;
+    top: 9.5px !important;
+  }
+  
+  .hamburger.active span:nth-child(2) {
+    opacity: 0 !important;
+    transform: translateX(25px) !important;
+  }
+  
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) !important;
+    bottom: 9.5px !important;
+  }
+  
+  /* NAV MÓVIL MEJORADO */
+  .nav {
+    display: none !important;
+  }
+  
+  .mobile-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 85% !important;
+    max-width: 340px !important;
+    height: 100vh !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-right: 2px solid rgba(0, 216, 255, 0.3) !important;
+    z-index: 9998 !important;
+    transition: left 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+    padding-top: 90px !important;
+    box-shadow: 6px 0 25px rgba(0, 0, 0, 0.15) !important;
+    display: block !important;
+  }
+  
+  .mobile-nav-open {
+    left: 0 !important;
+  }
+  
+  .mobile-nav .nav-list {
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 0 2rem !important;
+    margin-top: 1.5rem !important;
+    list-style: none !important;
+  }
+  
+  .mobile-nav .nav-link {
+    width: 100% !important;
+    text-align: left !important;
+    padding: 1.3rem 0 !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid rgba(0, 216, 255, 0.15) !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    background: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  
+  .mobile-nav .nav-link:hover {
+    background: linear-gradient(90deg, rgba(0, 216, 255, 0.1), transparent) !important;
+    color: var(--primary-color) !important;
+    transform: translateX(10px) !important;
+    padding-left: 1rem !important;
+  }
+  
+  .mobile-nav .nav-link::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    width: 4px !important;
+    height: 0 !important;
+    background: var(--primary-color) !important;
+    transition: height 0.3s ease !important;
+    transform: translateY(-50%) !important;
+  }
+  
+  .mobile-nav .nav-link:hover::before {
+    height: 35px !important;
+  }
+  
+  /* OVERLAY MEJORADO */
+  .mobile-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    z-index: 9997 !important;
+    animation: fadeIn 0.3s ease !important;
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+  }
+  
+  /* TÍTULO HERO MEJORADO */
+  .hero {
+    padding: 100px 0 2rem !important;
+  }
+  
+  .hero-title {
+    font-size: clamp(1.9rem, 6vw, 2.6rem) !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 1rem !important;
+    text-align: center !important;
+    padding: 0 1rem !important;
+  }
+  
+  .hero-subtitle {
+    font-size: clamp(1.2rem, 4vw, 1.4rem) !important;
+    line-height: 1.3 !important;
+    font-weight: 600 !important;
+    margin-bottom: 1rem !important;
+    text-align: center !important;
+  }
+  
+  .hero-description {
+    font-size: clamp(1rem, 3vw, 1.1rem) !important;
+    line-height: 1.7 !important;
+    max-width: 90% !important;
+    margin: 0 auto 1.5rem !important;
+    text-align: center !important;
+    padding: 0 1rem !important;
+  }
+  
+  .hero-content {
+    grid-template-columns: 1fr !important;
+    text-align: center !important;
+    gap: 2.5rem !important;
+  }
+  
+  .hero-buttons {
+    justify-content: center !important;
+    flex-direction: row !important;
+    gap: 1rem !important;
+    flex-wrap: wrap !important;
+  }
+  
+  .btn {
+    min-width: 150px !important;
+    padding: 12px 18px !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    min-height: 44px !important;
+  }
+  
+  /* AVATAR MÓVIL */
+  .clean-avatar {
+    width: 250px !important;
+    height: 250px !important;
+  }
+  
+  .avatar-main {
+    font-size: 3rem !important;
+  }
+}
+
+/* Corrección para móviles ultra pequeños (iPhone SE, etc.) */
+@media (max-width: 380px) {
+  .header .container {
+    padding: 0.6rem 0.8rem !important;
+    min-height: 60px !important;
+  }
+  
+  .logo h2 {
+    font-size: 1.2rem !important;
+  }
+  
+  .hamburger {
+    width: 24px !important;
+    height: 18px !important;
+  }
+  
+  .hamburger span:nth-child(2) {
+    top: 7.5px !important;
+  }
+  
+  .hamburger.active span:nth-child(1) {
+    top: 7.5px !important;
+  }
+  
+  .hamburger.active span:nth-child(3) {
+    bottom: 7.5px !important;
+  }
+  
+  .mobile-nav {
+    width: 90% !important;
+    max-width: 280px !important;
+    padding-top: 75px !important;
+  }
+  
+  .mobile-nav .nav-list {
+    padding: 0 1.5rem !important;
+  }
+  
+  .mobile-nav .nav-link {
+    padding: 1.1rem 0 !important;
+    font-size: 1rem !important;
+  }
+  
+  .hero {
+    padding: 90px 0 1.5rem !important;
+  }
+  
+  .hero-title {
+    font-size: clamp(1.6rem, 7vw, 2.2rem) !important;
+    padding: 0 0.5rem !important;
+  }
+  
+  .hero-subtitle {
+    font-size: clamp(1rem, 4.5vw, 1.2rem) !important;
+  }
+  
+  .hero-description {
+    font-size: clamp(0.9rem, 3.5vw, 1rem) !important;
+    padding: 0 0.5rem !important;
+  }
+  
+  .btn {
+    min-width: 140px !important;
+    font-size: 0.9rem !important;
+    padding: 10px 16px !important;
+  }
+  
+  .clean-avatar {
+    width: 200px !important;
+    height: 200px !important;
+  }
+  
+  .avatar-main {
+    font-size: 2.5rem !important;
+  }
+}
+
+/* Optimizaciones finales para iOS y Android */
+@media (max-width: 768px) {
+  /* Prevenir zoom en focus en iOS */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+  
+  /* Mejorar touch en iOS */
+  .mobile-menu-toggle,
+  .nav-link,
+  .btn {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  
+  /* Permitir scroll normal en contenido principal */
+  main, section, .container {
+    touch-action: auto;
+  }
+  
+  /* Smooth scrolling mejorado */
+  html {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* Permitir scroll normal en móvil */
+  body {
+    -webkit-overflow-scrolling: touch;
+    /* Removido overscroll-behavior: none; para permitir scroll normal */
+  }
+  
+  /* Asegurar que los elementos fixed funcionen bien */
+  .header {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+  
+  /* Optimizar animaciones en móvil */
+  .hamburger,
+  .mobile-nav,
+  .mobile-overlay {
+    will-change: transform, opacity;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+}
+
+/* Corrección específica para notch de iPhone */
+@supports (padding: max(0px)) {
+  @media (max-width: 768px) {
+    .header .container {
+      padding-left: max(1rem, env(safe-area-inset-left)) !important;
+      padding-right: max(1rem, env(safe-area-inset-right)) !important;
+    }
+    
+    .mobile-nav {
+      padding-left: env(safe-area-inset-left) !important;
+    }
+    
+    .mobile-nav .nav-list {
+      padding-left: max(2rem, calc(2rem + env(safe-area-inset-left))) !important;
+    }
+  }
+}
+
+/* Mejoras adicionales para experiencia táctil */
+@media (max-width: 768px) {
+  /* Mejoras táctiles para botones */
+  .btn {
+    min-height: 44px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Mejorar links táctiles */
+  .project-link {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .social-links a {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Scroll suave en móvil */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Focus mejorado para accesibilidad */
+  .btn:focus,
+  .nav-link:focus,
+  .project-link:focus,
+  .social-links a:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+  
+  /* Mejorar formularios en móvil */
+  .form-group input,
+  .form-group textarea {
+    -webkit-appearance: none;
+    border-radius: var(--border-radius);
+    font-size: 16px; /* Evita zoom en iOS */
+  }
+}
+
+/* Animaciones reducidas para dispositivos con preferencia */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
